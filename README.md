@@ -50,84 +50,57 @@ CREATE DATABASE IF NOT EXISTS super_ozono;
 
 ---
 
-# 3. Configurar credenciales de PayPal
+# 3. Configurar variables de entorno (.env)
 
-## Crear archivo local
+El backend carga las credenciales desde el archivo **`backend/.env`**.
 
-Desde la carpeta `backend/` ejecutar:
+## Crear el archivo .env
+
+Desde la carpeta `backend/`:
 
 ### Windows PowerShell
 
 ```powershell
-copy src\main\resources\application-local.properties.example src\main\resources\application-local.properties
+copy .env.example .env
 ```
 
 ### Git Bash o CMD
 
 ```bash
-cp src/main/resources/application-local.properties.example src/main/resources/application-local.properties
+cp .env.example .env
 ```
+
+## Editar credenciales PayPal
+
+Abre `backend/.env` y reemplaza:
+
+```env
+PAYPAL_CLIENT_ID=tu_client_id_sandbox
+PAYPAL_CLIENT_SECRET=tu_client_secret_sandbox
+```
+
+Por las credenciales de tu cuenta [PayPal Developer Sandbox](https://developer.paypal.com/dashboard/).
+
+> **Importante:** `.env` no se sube a Git (está en `.gitignore`). Solo sube `.env.example`.
 
 ---
 
-## Agregar credenciales Sandbox
+# 4. Variables disponibles en .env
 
-Abrir el archivo:
-
-```properties
-src/main/resources/application-local.properties
-```
-
-Y reemplazar:
-
-```properties
-paypal.client.id=TU_CLIENT_ID
-paypal.client.secret=TU_CLIENT_SECRET
-```
-
-Por las credenciales de tu cuenta Sandbox de PayPal.
+| Variable | Descripción |
+|----------|-------------|
+| `DB_URL` | URL JDBC de MySQL |
+| `DB_USERNAME` | Usuario MySQL |
+| `DB_PASSWORD` | Contraseña MySQL |
+| `PAYPAL_CLIENT_ID` | Client ID Sandbox |
+| `PAYPAL_CLIENT_SECRET` | Client Secret Sandbox |
+| `PAYPAL_BASE_URL` | URL API PayPal (Sandbox por defecto) |
 
 ---
 
-# 4. Configurar variables de entorno (opcional)
+# 5. Ejecutar el backend
 
-También puedes usar variables de entorno en lugar del archivo local.
-
-### Windows PowerShell
-
-```powershell
-$env:PAYPAL_CLIENT_ID="tu_client_id"
-$env:PAYPAL_CLIENT_SECRET="tu_client_secret"
-$env:DB_PASSWORD="12345"
-```
-
----
-
-# 5. Configuración de MySQL
-
-Por defecto el proyecto usa:
-
-| Variable    | Valor                                   |
-| ----------- | --------------------------------------- |
-| DB_URL      | jdbc:mysql://localhost:3306/super_ozono |
-| DB_USERNAME | root                                    |
-| DB_PASSWORD | 12345                                   |
-
-Si deseas usar otros valores puedes configurarlos en:
-
-```properties
-application.properties
-```
-
-o mediante variables de entorno.
-
----
-
-# 6. Ejecutar el proyecto
-
-## Opción 1 — Maven Wrapper (recomendada)
-
-Desde la carpeta `backend/` ejecutar:
+Desde la carpeta `backend/`:
 
 ### Windows
 
@@ -141,13 +114,19 @@ Desde la carpeta `backend/` ejecutar:
 ./mvnw spring-boot:run
 ```
 
+Servidor: **http://localhost:8080**
+
 ---
 
-## Opción 2 — Maven instalado globalmente
+# 6. Configuración de MySQL (opcional)
 
-```bash
-mvn spring-boot:run
-```
+Valores por defecto en `.env.example`:
+
+| Variable | Valor |
+|----------|-------|
+| DB_URL | jdbc:mysql://localhost:3306/super_ozono |
+| DB_USERNAME | root |
+| DB_PASSWORD | 12345 |
 
 ---
 
