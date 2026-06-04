@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class OrderService {
@@ -16,18 +17,23 @@ public class OrderService {
         this.orderRepository = orderRepository;
     }
 
+    public boolean existsByPaypalOrderId(String paypalOrderId) {
+        return orderRepository.existsByPaypalOrderId(paypalOrderId);
+    }
+
     public OrderEntity saveOrder(
-            Integer productId,
-            String productName,
-            Double amount,
+            List<Integer> productIds,
+            String productNames,
+            Double totalAmount,
             String paypalOrderId
     ) {
-
         OrderEntity order = new OrderEntity();
 
-        order.setProductId(productId);
-        order.setProductName(productName);
-        order.setAmount(amount);
+        order.setProductIds(productIds.stream()
+                .map(String::valueOf)
+                .collect(Collectors.joining(",")));
+        order.setProductName(productNames);
+        order.setAmount(totalAmount);
         order.setPaypalOrderId(paypalOrderId);
         order.setStatus("COMPLETED");
         order.setCreatedAt(LocalDateTime.now());

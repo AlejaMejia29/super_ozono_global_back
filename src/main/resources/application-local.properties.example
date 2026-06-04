@@ -1,0 +1,6 @@
+# Copia este archivo como application-local.properties (no se sube a Git)
+# paypal.client.id=TU_CLIENT_ID
+# paypal.client.secret=TU_CLIENT_SECRET
+
+paypal.client.id=
+paypal.client.secret=

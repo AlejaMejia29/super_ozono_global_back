@@ -14,10 +14,12 @@ public class OrderEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Integer productId;
+    /** IDs separados por coma cuando hay varios productos, ej: "1,2" */
+    private String productIds;
 
     private String productName;
 
+    /** Total de la compra (suma de todos los productos) */
     private Double amount;
 
     private String paypalOrderId;
